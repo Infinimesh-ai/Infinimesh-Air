@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<node>
+  <interface name="com.infinimesh.Air.System1">
+    <method name="RegisterOwner">
+      <arg name="owner_uid" type="u" direction="in"/>
+    </method>
+    <method name="GetOwner">
+      <arg name="owner_json" type="s" direction="out"/>
+    </method>
+    <method name="InstallComponent">
+      <arg name="component_id" type="s" direction="in"/>
+      <arg name="manifest_version" type="t" direction="in"/>
+    </method>
+    <method name="RemoveComponent">
+      <arg name="component_id" type="s" direction="in"/>
+      <arg name="preserve_user_data" type="b" direction="in"/>
+    </method>
+    <method name="SetServiceState">
+      <arg name="service_id" type="s" direction="in"/>
+      <arg name="enabled" type="b" direction="in"/>
+      <arg name="running" type="b" direction="in"/>
+    </method>
+    <method name="ImportOpenVpn">
+      <arg name="profile_contents" type="ay" direction="in"/>
+      <arg name="profile_name" type="s" direction="in"/>
+      <arg name="profile_json" type="s" direction="out"/>
+    </method>
+    <method name="ActivateNetworkChain">
+      <arg name="openvpn_profile_id" type="s" direction="in"/>
+      <arg name="v2raya_node_id" type="s" direction="in"/>
+      <arg name="policy_id" type="s" direction="in"/>
+    </method>
+    <method name="ActivateTransparentProxy">
+      <arg name="v2raya_node_id" type="s" direction="in"/>
+      <arg name="policy_id" type="s" direction="in"/>
+    </method>
+    <method name="DeactivateNetworkMode">
+      <arg name="transaction_id" type="s" direction="in"/>
+      <arg name="state_json" type="s" direction="out"/>
+    </method>
+    <method name="RestoreNetworkSnapshot">
+      <arg name="snapshot_id" type="s" direction="in"/>
+      <arg name="state_json" type="s" direction="out"/>
+    </method>
+    <method name="GetNetworkState">
+      <arg name="state_json" type="s" direction="out"/>
+    </method>
+    <method name="GetSystemHealth">
+      <arg name="health_json" type="s" direction="out"/>
+    </method>
+    <method name="GetComponentState">
+      <arg name="component_id" type="s" direction="in"/>
+      <arg name="state_json" type="s" direction="out"/>
+    </method>
+    <method name="GetServiceState">
+      <arg name="service_id" type="s" direction="in"/>
+      <arg name="state_json" type="s" direction="out"/>
+    </method>
+  </interface>
+</node>

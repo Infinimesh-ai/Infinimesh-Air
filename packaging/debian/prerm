@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+stop_active_user_agents() {
+    command -v loginctl >/dev/null 2>&1 || return 0
+    command -v runuser >/dev/null 2>&1 || return 0
+
+    loginctl list-sessions --no-legend 2>/dev/null |
+        while read -r session_id _; do
+            [ -n "$session_id" ] || continue
+            user=$(loginctl show-session "$session_id" -p Name --value 2>/dev/null || true)
+            [ -n "$user" ] || continue
+            uid=$(id -u "$user" 2>/dev/null || true)
+            case "$uid" in
+                ''|*[!0-9]*) continue ;;
+            esac
+            [ "$uid" -ne 0 ] || continue
+            [ -S "/run/user/$uid/bus" ] || continue
+
+            runuser -u "$user" -- env \
+                XDG_RUNTIME_DIR="/run/user/$uid" \
+                DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+                systemctl --user stop air-agentd.service >/dev/null 2>&1 || true
+        done
+}
+
+case "${1:-}" in
+    remove|deconfigure)
+        stop_active_user_agents
+        systemctl --global disable air-agentd.service >/dev/null 2>&1 || true
+        systemctl stop 'air-network-rollback@*.timer' 'air-network-rollback@*.service' >/dev/null 2>&1 || true
+        systemctl disable --now air-deviced.service air-sysd.service >/dev/null 2>&1 || true
+        ;;
+esac
+
+exit 0

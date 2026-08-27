@@ -1,0 +1,17 @@
+{
+  "name": "infinimeshair",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @infinimeshair/web",
+    "build": "npm run build -w @infinimeshair/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4"
+  }
+}

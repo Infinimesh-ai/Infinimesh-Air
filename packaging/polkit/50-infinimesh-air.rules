@@ -1,0 +1,12 @@
+polkit.addRule(function(action, subject) {
+    if (!action.id.startsWith("com.infinimesh.air.")) {
+        return polkit.Result.NOT_HANDLED;
+    }
+    if (!subject.local || !subject.active) {
+        return polkit.Result.NO;
+    }
+    if (action.id === "com.infinimesh.air.manage-system") {
+        return polkit.Result.AUTH_ADMIN_KEEP;
+    }
+    return polkit.Result.AUTH_ADMIN;
+});

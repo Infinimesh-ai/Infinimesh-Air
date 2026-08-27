@@ -1,0 +1,18 @@
+[Unit]
+Description=Infinimesh Air user agent
+After=graphical-session-pre.target systemd-tmpfiles-setup.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/air-agentd
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.claude %h/.codex %h/.config/infinimesh-air %h/.config/ibus/rime %h/.local/share/infinimesh-air %h/Infinimesh/Workspaces
+
+[Install]
+WantedBy=graphical-session.target

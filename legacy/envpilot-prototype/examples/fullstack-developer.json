@@ -1,0 +1,63 @@
+{
+  "id": "fullstack-developer",
+  "name": "Full-stack Developer",
+  "version": 1,
+  "description": "A portable developer baseline with secret references instead of raw credentials.",
+  "resources": [
+    {
+      "type": "package",
+      "name": "git",
+      "manager": "auto"
+    },
+    {
+      "type": "package",
+      "name": "node",
+      "version": "22",
+      "manager": "auto"
+    },
+    {
+      "type": "package",
+      "name": "python",
+      "version": "3.12",
+      "manager": "auto"
+    },
+    {
+      "type": "package",
+      "name": "docker",
+      "manager": "auto"
+    },
+    {
+      "type": "git_identity",
+      "name": "Company Developer",
+      "email": "developer@company.example"
+    },
+    {
+      "type": "ssh_key",
+      "provider": "github",
+      "algorithm": "ed25519",
+      "account": "developer@company.example"
+    },
+    {
+      "type": "editor_extension",
+      "editor": "vscode",
+      "extension": "dbaeumer.vscode-eslint"
+    },
+    {
+      "type": "editor_extension",
+      "editor": "vscode",
+      "extension": "esbenp.prettier-vscode"
+    },
+    {
+      "type": "environment",
+      "name": "LLM_API_KEY",
+      "credentialRef": "secret://teams/engineering/llm",
+      "scope": "user"
+    },
+    {
+      "type": "environment",
+      "name": "NPM_TOKEN",
+      "credentialRef": "secret://registries/npm/token",
+      "scope": "user"
+    }
+  ]
+}

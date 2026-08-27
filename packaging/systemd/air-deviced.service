@@ -1,0 +1,25 @@
+[Unit]
+Description=Infinimesh Air device identity and presence
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=infinimesh-air
+Group=infinimesh-air
+RuntimeDirectory=infinimesh-air
+RuntimeDirectoryMode=0755
+ExecStart=/usr/lib/infinimesh-air/air-deviced
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/infinimesh-air /run/infinimesh-air
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

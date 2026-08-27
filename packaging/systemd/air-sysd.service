@@ -1,0 +1,23 @@
+[Unit]
+Description=Infinimesh Air privileged system helper
+After=dbus.service NetworkManager.service
+Requires=dbus.service
+
+[Service]
+Type=dbus
+BusName=com.infinimesh.Air.System
+ExecStart=/usr/lib/infinimesh-air/air-sysd
+User=root
+Group=root
+RuntimeDirectory=infinimesh-air-sysd
+RuntimeDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/etc/infinimesh-air /var/lib/infinimesh-air /var/log/infinimesh-air /run/infinimesh-air-sysd
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.impeccable/review/
+.impeccable/mocks/
+.air/
+target/
+.env
+.envpilot-agent.json
+.envpilot-data/
+*.pem
+*.key
+*.log
+.DS_Store
+._*

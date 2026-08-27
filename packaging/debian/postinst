@@ -1,0 +1,70 @@
+#!/bin/sh
+set -eu
+
+start_active_user_agents() {
+    command -v loginctl >/dev/null 2>&1 || return 0
+    command -v runuser >/dev/null 2>&1 || return 0
+
+    loginctl list-sessions --no-legend 2>/dev/null |
+        while read -r session_id _; do
+            [ -n "$session_id" ] || continue
+            [ "$(loginctl show-session "$session_id" -p Active --value 2>/dev/null || true)" = yes ] || continue
+            [ "$(loginctl show-session "$session_id" -p Remote --value 2>/dev/null || true)" = no ] || continue
+            session_type=$(loginctl show-session "$session_id" -p Type --value 2>/dev/null || true)
+            case "$session_type" in
+                wayland|x11) ;;
+                *) continue ;;
+            esac
+
+            user=$(loginctl show-session "$session_id" -p Name --value 2>/dev/null || true)
+            [ -n "$user" ] || continue
+            uid=$(id -u "$user" 2>/dev/null || true)
+            case "$uid" in
+                ''|*[!0-9]*) continue ;;
+            esac
+            [ "$uid" -ne 0 ] || continue
+            [ -S "/run/user/$uid/bus" ] || continue
+
+            runuser -u "$user" -- env \
+                XDG_RUNTIME_DIR="/run/user/$uid" \
+                DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+                systemctl --user daemon-reload >/dev/null 2>&1 || continue
+            if ! runuser -u "$user" -- env \
+                XDG_RUNTIME_DIR="/run/user/$uid" \
+                DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+                systemctl --user start air-agentd.service >/dev/null 2>&1; then
+                echo "warning: could not start air-agentd for active desktop user $user" >&2
+            fi
+        done
+}
+
+case "${1:-}" in
+    configure)
+        if ! getent group infinimesh-air >/dev/null; then
+            addgroup --system infinimesh-air
+        fi
+        if ! getent passwd infinimesh-air >/dev/null; then
+            adduser --system --ingroup infinimesh-air --home /var/lib/infinimesh-air \
+                --no-create-home --disabled-login --disabled-password infinimesh-air
+        fi
+
+        install -d -m 0755 -o root -g root /etc/infinimesh-air
+        install -d -m 0750 -o infinimesh-air -g infinimesh-air /var/lib/infinimesh-air
+        install -d -m 0700 -o root -g root /var/lib/infinimesh-air/update-journal
+        install -d -m 0700 -o root -g root /var/lib/infinimesh-air/network
+        install -d -m 0700 -o root -g root /var/lib/infinimesh-air/network/transactions
+        install -d -m 0700 -o root -g root /var/cache/infinimesh-air/artifacts
+        install -d -m 0755 -o root -g root /opt/infinimesh-air/components
+        install -d -m 0750 -o root -g infinimesh-air /var/log/infinimesh-air
+
+        dbus-send --system --type=method_call --dest=org.freedesktop.DBus \
+            / org.freedesktop.DBus.ReloadConfig >/dev/null
+        systemctl daemon-reload
+        systemctl enable air-sysd.service air-deviced.service >/dev/null
+        systemctl restart air-sysd.service air-deviced.service
+        systemctl --global enable air-agentd.service >/dev/null
+        start_active_user_agents
+        ;;
+esac
+
+exit 0

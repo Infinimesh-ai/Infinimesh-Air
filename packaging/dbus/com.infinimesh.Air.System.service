@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=com.infinimesh.Air.System
+Exec=/usr/lib/infinimesh-air/air-sysd
+User=root
+SystemdService=air-sysd.service

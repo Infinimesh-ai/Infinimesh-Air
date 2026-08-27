@@ -1,0 +1,12 @@
+Package: infinimesh-air
+Version: @VERSION@
+Section: devel
+Priority: optional
+Architecture: amd64
+Maintainer: Infinimesh <engineering@infinimesh.ai>
+Depends: adduser, ca-certificates, dbus, libc6, libgcc-s1, polkitd, systemd
+Recommends: network-manager
+Description: Infinimesh Air managed AI development node
+ Infinimesh Air configures and manages a controlled AI development stack on
+ Ubuntu 26.04 LTS Desktop x86_64. System changes are exposed only through a
+ structured D-Bus service guarded by local polkit authorization.

@@ -1,0 +1,17 @@
+[Unit]
+Description=Rollback Infinimesh Air network transaction %i
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/infinimesh-air/air-sysd --network-rollback %i
+User=root
+Group=root
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/infinimesh-air/network /run/infinimesh-air-sysd
+RestrictSUIDSGID=yes
+LockPersonality=yes

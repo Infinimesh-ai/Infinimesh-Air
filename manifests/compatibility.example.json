@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "release_epoch": 2026082401,
+  "platform": "ubuntu-26.04-amd64",
+  "components": {
+    "chatgpt_desktop": {
+      "version": "REPLACE_AFTER_UBUNTU_26_04_VALIDATION",
+      "commit": null,
+      "source": "https://persistent.oaistatic.com/REPLACE_WITH_IMMUTABLE_PATH/chatgpt_amd64.deb",
+      "apt_source": null,
+      "discovery": "https://learn.chatgpt.com/docs/linux/linux-app",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "debian_package", "package": "chatgpt-desktop" },
+      "required": false,
+      "enabled": false
+    },
+    "codex_cli": {
+      "version": "REPLACE_AFTER_UBUNTU_26_04_VALIDATION",
+      "commit": null,
+      "source": "https://github.com/openai/codex/releases/download/REPLACE/codex-x86_64-unknown-linux-gnu",
+      "apt_source": null,
+      "discovery": "https://developers.openai.com/codex/cli",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": {
+        "kind": "executable_tar_gz",
+        "command": "codex",
+        "member": "codex-x86_64-unknown-linux-gnu"
+      },
+      "required": false,
+      "enabled": false
+    },
+    "claude_desktop": {
+      "version": "REPLACE_AFTER_UBUNTU_26_04_VALIDATION",
+      "commit": null,
+      "source": "https://claude.ai/REPLACE_WITH_IMMUTABLE_PATH/claude-desktop_amd64.deb",
+      "apt_source": null,
+      "discovery": "https://claude.ai/download",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "debian_package", "package": "claude-desktop" },
+      "required": false,
+      "enabled": false
+    },
+    "claude_code": {
+      "version": "REPLACE_AFTER_UBUNTU_26_04_VALIDATION",
+      "commit": null,
+      "source": "https://claude.ai/REPLACE_WITH_IMMUTABLE_PATH/claude-code-x86_64",
+      "apt_source": null,
+      "discovery": "https://docs.anthropic.com/en/docs/claude-code",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "executable", "command": "claude" },
+      "required": false,
+      "enabled": false
+    },
+    "cc_switch": {
+      "version": "REPLACE_AFTER_UBUNTU_26_04_VALIDATION",
+      "commit": null,
+      "source": "https://github.com/farion1231/cc-switch/releases/download/REPLACE/cc-switch_amd64.deb",
+      "apt_source": null,
+      "discovery": null,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "debian_package", "package": "cc-switch" },
+      "required": false,
+      "enabled": false
+    },
+    "happy_infinimesh": {
+      "version": "REPLACE_WITH_INFINIMESH_BUILD_VERSION",
+      "commit": null,
+      "source": "https://apt.infinimesh.ai/pool/REPLACE/happy-infinimesh-x86_64",
+      "apt_source": null,
+      "discovery": null,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "executable", "command": "happy-infinimesh" },
+      "required": false,
+      "enabled": false
+    },
+    "v2raya": {
+      "version": "REPLACE_AFTER_CORE_SELECTION",
+      "commit": null,
+      "source": null,
+      "apt_source": "https://apt.v2raya.org/",
+      "discovery": null,
+      "sha256": null,
+      "install": { "kind": "debian_package", "package": "v2raya" },
+      "required": false,
+      "enabled": false
+    },
+    "v2ray_core": {
+      "version": "REPLACE_AFTER_CORE_SELECTION",
+      "commit": null,
+      "source": "https://github.com/XTLS/Xray-core/releases/download/REPLACE/Xray-linux-64",
+      "apt_source": null,
+      "discovery": null,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "debian_package", "package": "xray" },
+      "required": false,
+      "enabled": false
+    },
+    "rime_ice": {
+      "version": null,
+      "commit": "0000000000000000000000000000000000000000",
+      "source": "https://codeload.github.com/iDvel/rime-ice/tar.gz/0000000000000000000000000000000000000000",
+      "apt_source": null,
+      "discovery": null,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "rime_data" },
+      "required": false,
+      "enabled": false
+    },
+    "rustdesk": {
+      "version": "REPLACE_AFTER_WAYLAND_VALIDATION",
+      "commit": null,
+      "source": "https://github.com/rustdesk/rustdesk/releases/download/REPLACE/rustdesk_amd64.deb",
+      "apt_source": null,
+      "discovery": null,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "install": { "kind": "debian_package", "package": "rustdesk" },
+      "required": false,
+      "enabled": false
+    }
+  }
+}

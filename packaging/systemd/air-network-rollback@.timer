@@ -1,0 +1,10 @@
+[Unit]
+Description=Time limit for Infinimesh Air network transaction %i
+
+[Timer]
+OnActiveSec=120s
+AccuracySec=1s
+Unit=air-network-rollback@%i.service
+
+[Install]
+WantedBy=timers.target
